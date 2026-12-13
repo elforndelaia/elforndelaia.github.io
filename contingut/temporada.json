@@ -1,0 +1,12 @@
+{
+  "mostrar": true,
+  "titol": "Especial Nadal",
+  "text": "Productes que no tenim tot l’any, només per a aquestes festes.",
+  "productes": [
+    "Panettone",
+    "Pastissets de cabello",
+    "Pastissets de boniato",
+    "Pastissets de carabassa"
+  ],
+  "fins": ""
+}

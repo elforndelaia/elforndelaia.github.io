@@ -1,0 +1,45 @@
+{
+  "intro": "Això és el que trobareu al forn. Pot variar segons el dia: si busqueu alguna cosa en concret, ho podeu encarregar.",
+  "categories": [
+    {
+      "nom": "Panaderia salada",
+      "foto": "/fotos/pa-carabassa.jpg",
+      "descripcio_foto": "Pa de carabassa amb pipes",
+      "productes": ["Pa", "Pa integral", "Bocadillets", "Pitos", "Fogassa", "Fogassa integral", "Pa de sobrassada", "Pa de motlle", "Pa de carabassa", "Rosquilletes"]
+    },
+    {
+      "nom": "Panaderia dolça",
+      "foto": "/fotos/croissants.jpg",
+      "descripcio_foto": "Croissants acabats de fer",
+      "productes": ["Magdalenes", "Magdalenes en xocolate", "Napolitana", "Croissant", "Ensaimada", "Bollicao", "Donut"]
+    },
+    {
+      "nom": "Coques salades",
+      "foto": "",
+      "descripcio_foto": "",
+      "productes": ["Coca de tomata tapada", "Coca de botifarra", "Coca de pernil dolç i formatge", "Coca de sobrassada i formatge", "Coca de salmó i formatge crema", "Coca de verdura", "Coca d’escalivada", "Coca de ceba"]
+    },
+    {
+      "nom": "Pastissos",
+      "foto": "/fotos/cheesecake-lotus.jpg",
+      "descripcio_foto": "Cheesecake de Lotus",
+      "productes": ["Tres xocolates", "Pastís de galetes “Oreo”", "Tiramisú", "Cheesecake", "Cheesecake de Lotus", "Cheesecake de Kinder", "Cheesecake de Pistatxo", "Mousse de llimona", "Hojaldre amb crema i fruit"]
+    },
+    {
+      "nom": "Coques dolces",
+      "foto": "",
+      "descripcio_foto": "",
+      "productes": ["Coca “malfeta”", "Coca de poma i crema", "“Bizcocho” de taronja i xocolate negre", "“Bizcocho” de chocolate", "“Bizcocho” de crema"]
+    }
+  ],
+  "galeria": [
+    {"foto": "/fotos/donuts.jpg", "descripcio": "Donuts rebossats de sucre"},
+    {"foto": "/fotos/hojaldres.jpg", "descripcio": "Hojaldres amb crema i gerds"},
+    {"foto": "/fotos/pans-llavors.jpg", "descripcio": "Pans amb llavors"},
+    {"foto": "/fotos/cheesecake-kinder.jpg", "descripcio": "Cheesecake de Kinder"},
+    {"foto": "/fotos/napolitanes.jpg", "descripcio": "Napolitanes de xocolate"},
+    {"foto": "/fotos/pastis-safanoria.jpg", "descripcio": "Pastís de safanòria"},
+    {"foto": "/fotos/pa-motlle.jpg", "descripcio": "Pa de motlle"},
+    {"foto": "/fotos/pastis-xocolate.jpg", "descripcio": "Pastís de xocolate amb fruits roigs"}
+  ]
+}

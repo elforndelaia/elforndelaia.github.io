@@ -1,0 +1,146 @@
+# Configuració de Pages CMS (https://pagescms.org): el formulari que veu Laia.
+# Cada entrada de "content" apareix al menú lateral i edita un fitxer de contingut/.
+
+media:
+  - name: fotos
+    label: Fotos
+    input: fotos
+    output: /fotos
+    extensions: [jpg, jpeg, png, webp, heic, heif]
+    rename: safe
+    maxsize: 20MB
+
+content:
+  - name: avis
+    label: "Avís d'horaris especials"
+    type: file
+    path: contingut/avis.json
+    fields:
+      - name: mostrar
+        label: "Mostrar l'avís a la web"
+        type: boolean
+      - name: titol
+        label: Títol
+        type: string
+      - name: linies
+        label: "Línies de l'avís"
+        type: object
+        list: true
+        fields:
+          - name: negreta
+            label: Paraula destacada (opcional)
+            description: "Ix en negreta al principi de la línia. Per exemple: Tancat"
+            type: string
+          - name: text
+            label: Text
+            type: text
+      - name: fins
+        label: "Amagar l'avís automàticament després del dia"
+        description: "Deixa-ho buit si no vols que s'amague sol."
+        type: date
+        default: ""
+        options:
+          format: yyyy-MM-dd
+
+  - name: temporada
+    label: Especial de temporada (Nadal, Pasqua...)
+    type: file
+    path: contingut/temporada.json
+    fields:
+      - name: mostrar
+        label: Mostrar la secció a la web
+        type: boolean
+      - name: titol
+        label: Títol
+        description: "Per exemple: Especial Nadal, Especial Pasqua"
+        type: string
+      - name: text
+        label: Text
+        type: text
+      - name: productes
+        label: Productes
+        type: string
+        list: true
+      - name: fins
+        label: "Amagar la secció automàticament després del dia"
+        description: "Deixa-ho buit si no vols que s'amague sola."
+        type: date
+        default: ""
+        options:
+          format: yyyy-MM-dd
+
+  - name: productes
+    label: Productes i fotos
+    type: file
+    path: contingut/productes.json
+    fields:
+      - name: intro
+        label: Text d'introducció
+        type: text
+      - name: categories
+        label: Categories
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.nom}"
+        fields:
+          - name: nom
+            label: Nom de la categoria
+            type: string
+            required: true
+          - name: foto
+            label: Foto (opcional)
+            description: Pots pujar-la directament des del mòbil.
+            type: image
+            options:
+              media: fotos
+          - name: descripcio_foto
+            label: "Què es veu a la foto?"
+            description: Per a persones cegues i per a Google. Per exemple, Croissants acabats de fer
+            type: string
+          - name: productes
+            label: Productes
+            type: string
+            list: true
+      - name: galeria
+        label: Galeria de fotos
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.descripcio}"
+        fields:
+          - name: foto
+            label: Foto
+            type: image
+            required: true
+            options:
+              media: fotos
+          - name: descripcio
+            label: "Què es veu a la foto?"
+            type: string
+            required: true
+
+  - name: contacte
+    label: Horari i telèfon
+    type: file
+    path: contingut/contacte.json
+    fields:
+      - name: horari
+        label: Horari habitual
+        description: Cada línia ix en una línia diferent a la web.
+        type: text
+      - name: telefon
+        label: Telèfon per a encàrrecs
+        type: string
+        pattern:
+          regex: '^\+?[0-9 ]{9,16}$'
+          message: "Només números i espais, per exemple: +34 618 01 24 26"
+      - name: nota_encarrecs
+        label: Nota sobre els encàrrecs
+        type: string
+
+settings:
+  content:
+    merge: true

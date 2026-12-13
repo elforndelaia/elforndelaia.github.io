@@ -1,0 +1,15 @@
+{
+  "mostrar": true,
+  "titol": "Horaris especials de desembre i gener",
+  "linies": [
+    {
+      "negreta": "Tancat",
+      "text": "els dies 7, 14, 21, 25 i 28 de desembre."
+    },
+    {
+      "negreta": "Tancat",
+      "text": "els dies 1, 6, 7, 11, 17, 18 i 25 de gener.\nLa resta de dies, obert com sempre, de 6:30 h fins a les 13 h."
+    }
+  ],
+  "fins": "2027-01-25"
+}

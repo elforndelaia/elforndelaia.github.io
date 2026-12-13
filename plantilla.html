@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<title>El Forn de Laia · Panaderia, Pastisseria i Cafeteria a Vilanova d’Alcolea</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%A5%96%3C/text%3E%3C/svg%3E">
+<meta name="description" content="{{ descripcio }}">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preload" href="fonts/quicksand-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:title" content="El Forn de Laia · Vilanova d’Alcolea">
+<meta property="og:description" content="{{ descripcio }}">
+<meta property="og:locale" content="ca_ES">
+{% if site_url %}<meta property="og:url" content="{{ site_url }}">
+<meta property="og:image" content="{{ site_url }}img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="canonical" href="{{ site_url }}">{% endif %}
+{% raw %}<style>
+@font-face{font-family:Quicksand;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/quicksand-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Quicksand;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/quicksand-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Quicksand;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/quicksand-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Yellowtail;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/yellowtail-latin-400-normal.woff2) format("woff2")}
+:root{--bg:#FBF4E6;--surface:#FFFBF2;--sand:#F0E1C8;--ink:#3B2514;--muted:#6B5440;--brown:#744C29;--on-brown:#FFF8EA;--wood:#B88650;--line:#E4D1B0;--deep:#4A2E17;--deep-ink:#F6E9D2;--logo-filter:none;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1F150D;--surface:#2A1D12;--sand:#33241A;--ink:#F3E6CF;--muted:#C9B397;--brown:#D9A673;--on-brown:#20140B;--wood:#B88650;--line:#4A3626;--deep:#120C07;--deep-ink:#F3E6CF;--logo-filter:brightness(0) invert(.92) sepia(.35);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1F150D;--surface:#2A1D12;--sand:#33241A;--ink:#F3E6CF;--muted:#C9B397;--brown:#D9A673;--on-brown:#20140B;--wood:#B88650;--line:#4A3626;--deep:#120C07;--deep-ink:#F3E6CF;--logo-filter:brightness(0) invert(.92) sepia(.35);color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 90px);scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.65 Quicksand,ui-rounded,"Nunito","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--wood);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-weight:700;line-height:1.15;margin:0;color:var(--brown)}
+h2{font-size:clamp(1.9rem,4.2vw,2.7rem);margin-bottom:.4em}
+h3{font-size:1.3rem}
+section{padding:clamp(56px,9vw,104px) 0}
+.script{font-family:Yellowtail,"Brush Script MT",cursive;font-weight:400}
+
+/* capçalera */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 0;flex-wrap:wrap}
+.bar img{height:46px;width:auto;filter:var(--logo-filter)}
+nav{display:flex;gap:6px;overflow-x:auto;max-width:100%}
+nav a{text-decoration:none;padding:8px 14px;border-radius:99px;font-weight:600;white-space:nowrap}
+nav a:hover{background:var(--sand)}
+nav a.tel{background:var(--brown);color:var(--on-brown)}
+
+/* avís horaris */
+#avis{background:var(--deep);color:var(--deep-ink);padding:22px 0}
+#avis .wrap{display:grid;gap:6px 36px;grid-template-columns:minmax(0,1fr);align-items:start}
+#avis h2{font-size:1.25rem;color:var(--deep-ink);margin:0}
+#avis p{margin:0}
+#avis b{color:#F2C894}
+@media(min-width:820px){#avis .wrap{grid-template-columns:auto 1fr 1fr}}
+
+/* portada */
+.hero{padding-top:clamp(36px,6vw,72px)}
+.hero .wrap{display:grid;gap:40px;align-items:center}
+@media(min-width:860px){.hero .wrap{grid-template-columns:1.05fr .95fr}}
+.hero .logo{width:min(480px,100%);filter:var(--logo-filter);margin-left:-6px}
+.hero .script{font-size:clamp(1.7rem,3.4vw,2.3rem);color:var(--brown);margin:18px 0 4px}
+.tipus{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font-weight:700;color:var(--muted);margin:10px 0 28px}
+.tipus svg{width:16px;height:16px;fill:var(--wood)}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:99px;text-decoration:none;font-weight:700;border:2px solid var(--brown);color:var(--brown);transition:background .2s,color .2s}
+.btn:hover{background:var(--sand)}
+.btn.main{background:var(--brown);color:var(--on-brown)}
+.btn.main:hover{background:var(--deep);color:var(--deep-ink)}
+.arch{border-radius:999px 999px 26px 26px;object-fit:cover;width:100%}
+.hero .arch{aspect-ratio:4/5;max-height:620px;box-shadow:0 0 0 8px var(--sand)}
+
+/* qui som */
+.quisom{background:var(--sand)}
+.quisom .wrap{display:grid;gap:44px;align-items:center}
+@media(min-width:860px){.quisom .wrap{grid-template-columns:.85fr 1.15fr}}
+.quisom .arch{aspect-ratio:4/5;object-position:46% 50%}
+.quisom p.big{font-size:1.2rem;max-width:34em}
+ul.fulles{list-style:none;padding:0;margin:0}
+ul.fulles li{position:relative;padding-left:30px}
+ul.fulles li::before{content:"";position:absolute;left:0;top:.45em;width:18px;height:10px;background:var(--wood);border-radius:0 100% 0 100%;transform:rotate(-20deg)}
+.valors{display:grid;gap:10px;margin-top:22px;font-weight:700}
+
+/* productes */
+.intro{max-width:34em;color:var(--muted);margin:0 0 36px}
+.cats{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));align-items:start}
+.cat{background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.cat img{aspect-ratio:16/10;width:100%;object-fit:cover}
+.cat div{padding:22px 24px 26px}
+.cat h3{margin-bottom:12px}
+.cat ul{display:grid;gap:3px}
+.sensefoto div{padding-top:26px}
+.galeria{display:grid;gap:14px;grid-template-columns:repeat(2,1fr);margin-top:56px}
+@media(min-width:760px){.galeria{grid-template-columns:repeat(4,1fr)}}
+.galeria img{aspect-ratio:3/4;width:100%;object-fit:cover;border-radius:999px 999px 18px 18px}
+
+/* nadal */
+.nadal{background:var(--deep);color:var(--deep-ink);text-align:center}
+.nadal h2{color:#F2C894;font-family:Yellowtail,cursive;font-weight:400;font-size:clamp(2.6rem,6vw,3.8rem)}
+.nadal p{margin:0 auto 26px;max-width:32em;opacity:.9}
+.pastilles{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.pastilles li{border:2px solid #B88650;border-radius:99px;padding:10px 22px;font-weight:700}
+
+/* ajudes */
+.ajudes{background:var(--sand)}
+.ajuda-grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:30px}
+.ajuda{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:18px}
+.ajuda h3{font-size:1.25rem}
+.ajuda .ben{margin:0;color:var(--muted)}
+.logos{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin-top:auto;background:#fff;border-radius:16px;padding:16px 20px}
+.logos img{height:50px;width:auto;max-width:100%;object-fit:contain}
+.logos img.xl{height:78px}
+
+/* on som */
+.contacte .wrap{display:grid;gap:44px;align-items:center}
+@media(min-width:860px){.contacte .wrap{grid-template-columns:1fr 1fr}}
+.contacte .foto{border-radius:26px;aspect-ratio:4/3;object-fit:cover;width:100%;box-shadow:0 0 0 8px var(--sand)}
+dl{margin:22px 0 28px;display:grid;gap:16px}
+dt{font-weight:700;color:var(--brown)}
+dd{margin:0}
+dd a{font-weight:700}
+.nota{color:var(--muted)}
+
+footer{background:var(--deep);color:var(--deep-ink);padding:36px 0;text-align:center}
+footer img{height:54px;width:auto;margin:0 auto 12px;filter:brightness(0) invert(.92) sepia(.35)}
+footer p{margin:4px 0;opacity:.85}
+.fulla-sep{display:block;margin:0 auto;width:150px;height:22px}
+</style>{% endraw %}
+</head>
+<body>
+{#- Plantilla de la web. El contingut ve de contingut/*.json (editat amb Pages CMS). -#}
+
+<header>
+  <div class="wrap bar">
+    <a href="#inici" aria-label="El Forn de Laia, inici"><img src="img/logo.webp" width="900" height="271" alt="El Forn de Laia"></a>
+    <nav aria-label="Seccions">
+      <a href="#productes">Productes</a>
+      <a href="#qui-som">Qui som</a>
+      <a href="#ajudes">Ajudes</a>
+      <a href="#on-som">On som</a>
+      <a class="tel" href="tel:{{ tel_link }}">Encàrrecs</a>
+    </nav>
+  </div>
+</header>
+
+{% if avis.mostrar %}
+<aside id="avis" class="caduca" aria-label="Horaris especials"{% if avis.fins %} data-fins="{{ avis.fins }}"{% endif %}>
+  <div class="wrap">
+    <h2>{{ avis.titol }}</h2>
+    {% for l in avis.linies %}
+    <p>{% if l.negreta %}<b>{{ l.negreta }}</b> {% endif %}{{ l.text | nl2br }}</p>
+    {% endfor %}
+  </div>
+</aside>
+{% endif %}
+
+<main id="inici">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <img class="logo" src="img/logo.webp" width="900" height="271" alt="El Forn de Laia">
+      <p class="script">Fet amb temps, a mà i per al poble</p>
+      <div class="tipus" aria-label="Panaderia, pastisseria i cafeteria">
+        <span>Panaderia</span>
+        <svg viewBox="0 0 20 10" aria-hidden="true"><path d="M0 5C5 -2 14 -2 20 5 14 12 5 12 0 5Z"/></svg>
+        <span>Pastisseria</span>
+        <svg viewBox="0 0 20 10" aria-hidden="true"><path d="M0 5C5 -2 14 -2 20 5 14 12 5 12 0 5Z"/></svg>
+        <span>Cafeteria</span>
+      </div>
+      <div class="btns">
+        <a class="btn main" href="tel:{{ tel_link }}">Fer un encàrrec</a>
+        <a class="btn" href="#productes">Veure productes</a>
+      </div>
+    </div>
+    <img class="arch" fetchpriority="high" src="img/facana.webp" width="1100" height="1105" alt="Façana d’El Forn de Laia amb la terrassa i els tendals" style="object-position:30% 50%">
+  </div>
+</section>
+
+<section id="productes">
+  <div class="wrap">
+    <h2>Productes</h2>
+    <p class="intro">{{ productes.intro }}</p>
+    <div class="cats">
+      {% for c in productes.categories %}
+      <article class="cat{% if not c.img %} sensefoto{% endif %}">
+        {% if c.img %}<img src="{{ c.img.src }}" width="{{ c.img.w }}" height="{{ c.img.h }}" alt="{{ c.descripcio_foto or c.nom }}" loading="lazy">{% endif %}
+        <div><h3>{{ c.nom }}</h3>
+        <ul class="fulles">{% for p in c.productes %}<li>{{ p }}</li>{% endfor %}</ul></div>
+      </article>
+      {% endfor %}
+    </div>
+    {% if productes.galeria %}
+    <div class="galeria">
+      {% for g in productes.galeria %}
+      <img src="{{ g.img.src }}" width="{{ g.img.w }}" height="{{ g.img.h }}" alt="{{ g.descripcio }}" loading="lazy">
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+{% if temporada.mostrar %}
+<section class="nadal caduca" aria-labelledby="nadal-t"{% if temporada.fins %} data-fins="{{ temporada.fins }}"{% endif %}>
+  <div class="wrap">
+    <h2 id="nadal-t">{{ temporada.titol }}</h2>
+    {% if temporada.text %}<p>{{ temporada.text | nl2br }}</p>{% endif %}
+    <ul class="pastilles">{% for p in temporada.productes %}<li>{{ p }}</li>{% endfor %}</ul>
+  </div>
+</section>
+{% endif %}
+
+<section id="qui-som" class="quisom">
+  <div class="wrap">
+    <img class="arch" src="img/laia-obrador.webp" width="1100" height="733" alt="Laia amassant a l’obrador" loading="lazy">
+    <div>
+      <h2>Qui som</h2>
+      <p class="big">Un forn artesanal, sense additius, millorants ni conservants, que respecta els temps de fermentació i, sobretot, amb el compromís amb la gent del poble.</p>
+      <p>Som un forn familiar i volem complir sempre amb els veïns i veïnes de Vilanova d’Alcolea.</p>
+      <ul class="fulles valors">
+        <li>Tot es fa de forma artesanal</li>
+        <li>Sense additius, millorants ni conservants</li>
+        <li>Respectem els temps de fermentació</li>
+        <li>Compromís amb la gent del poble</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="ajudes" class="ajudes">
+  <div class="wrap">
+    <h2>Ajudes</h2>
+    <div class="ajuda-grid">
+      <article class="ajuda">
+        <h3>Ajuda a la creació d’empreses de la indústria agroalimentària</h3>
+        <p class="ben">Laia Crespi Donaire</p>
+        <div class="logos">
+          <img src="img/logo-gva.webp" width="577" height="241" alt="Generalitat Valenciana" loading="lazy">
+          <img src="img/logo-ministeri.webp" width="480" height="136" alt="Gobierno de España. Ministerio de Agricultura, Pesca y Alimentación" loading="lazy">
+          <img src="img/logo-ue.webp" width="600" height="133" alt="Cofinanciado por la Unión Europea" loading="lazy">
+        </div>
+      </article>
+      <article class="ajuda">
+        <h3>Tiquet Rural: ajuda a la creació de microempreses no agràries</h3>
+        <p class="ben">Laia Crespi Donaire</p>
+        <div class="logos">
+          <img class="xl" src="img/logo-tiquet-rural.webp" width="339" height="203" alt="Tiquet Rural Leader" loading="lazy">
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="on-som" class="contacte">
+  <div class="wrap">
+    <img class="foto" src="img/facana.webp" width="1100" height="1105" alt="El local per fora, amb la terrassa" loading="lazy">
+    <div>
+      <h2>On som</h2>
+      <dl>
+        <div><dt>Adreça</dt><dd>C/ Raimundo Rebollida 25<br>Vilanova d’Alcolea · 12183</dd></div>
+        <div><dt>Horari</dt><dd>{{ contacte.horari | nl2br }}</dd></div>
+        <div><dt>Encàrrecs</dt><dd><a href="tel:{{ tel_link }}">{{ contacte.telefon }}</a>{% if contacte.nota_encarrecs %}<br><span class="nota">{{ contacte.nota_encarrecs }}</span>{% endif %}</dd></div>
+        <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/elforndelaia/" target="_blank" rel="noopener">@elforndelaia</a></dd></div>
+      </dl>
+      <div class="btns">
+        <a class="btn main" href="https://www.google.com/maps/search/?api=1&amp;query=C%2F+Raimundo+Rebollida+25%2C+Vilanova+d%27Alcolea%2C+12183" target="_blank" rel="noopener">Com arribar</a>
+        <a class="btn" href="tel:{{ tel_link }}">Trucar</a>
+        <a class="btn" href="https://www.instagram.com/elforndelaia/" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="img/logo.webp" width="900" height="271" alt="El Forn de Laia" loading="lazy">
+    <p>Panaderia, Pastisseria i Cafeteria</p>
+    <p>C/ Raimundo Rebollida 25, Vilanova d’Alcolea · <a href="https://www.instagram.com/elforndelaia/" target="_blank" rel="noopener">@elforndelaia</a></p>
+    <p>© <span id="any">{{ any }}</span> El Forn de Laia</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Amaga els blocs amb data de caducitat (avís, temporada) a partir de l’endemà de la data indicada.
+  var avui=new Date();
+  document.querySelectorAll('.caduca[data-fins]').forEach(function(el){
+    var p=el.getAttribute('data-fins').split('-');
+    if(p.length!==3) return;
+    var fi=new Date(+p[0],+p[1]-1,+p[2]+1,0,0,0);
+    if(!isNaN(fi) && avui>=fi){el.hidden=true;el.style.display='none';}
+  });
+  var a=document.getElementById('any'); if(a){a.textContent=avui.getFullYear();}
+})();
+</script>
+</body>
+</html>
